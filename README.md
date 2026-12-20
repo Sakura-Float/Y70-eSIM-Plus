@@ -42,7 +42,7 @@ flowchart TD
 
 ## 使用
 
-1. 从 [Releases](../../releases) 下载并安装 `Y70 eSIM+_v12.2.apk`。
+1. 从 [Releases](../../releases) 下载 `Y70.eSIM+_v12.2.apk` 并安装。
 2. 在 LSPosed 管理器里启用模块，作用域勾选 `com.motorola.euiccmoto`。
 3. 强停 EuiccMoto，或直接重启手机。
 4. 重新执行 eSIM 写入流程。
