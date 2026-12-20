@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LSPosed 旧版模块（legacy）读取推荐作用域的唯一入口 -->
+    <string-array name="xposedscope">
+        <item>com.motorola.euiccmoto</item>
+    </string-array>
+</resources>

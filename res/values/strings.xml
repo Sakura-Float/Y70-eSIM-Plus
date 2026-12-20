@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Y70 eSIM+</string>
+    <string name="xposed_desc">适配 Android 17：剥离 metadata 私有扩展块 + 放开地区 MCC 判定</string>
+    <string name="ic_launcher_background">#FFFFFF</string>
+</resources>
