@@ -18,17 +18,15 @@ LSPosed 模块 · Android 7.0+ · 作用域 `com.motorola.euiccmoto`
 适配 Android 17 的 EuiccMoto，处理写入境外 eSIM 时的两道拦截：SM-DP+ 响应尾部的非标准 ASN.1 扩展块，以及写入前的地区 MCC 判定。模块只作用于 `com.motorola.euiccmoto`，不修改系统分区。
 
 ```mermaid
-flowchart TD
-    A[写入境外 eSIM] --> B[StoreMetadataRequest]
-    B --> C{尾部含 tag 0xBF76?}
+flowchart LR
+    A[写入境外 eSIM] --> B[StoreMetadataRequest] --> C{尾部含 tag 0xBF76?}
     C -- 是 --> D[剥离私有扩展块<br/>重写外层长度]
     C -- 否 --> E[原样传入]
-    D --> F[decode]
+    D --> F[decode<br/>DownloadMetadataActivity 回调]
     E --> F
-    F --> G[DownloadMetadataActivity 回调]
-    G --> H{地区 MCC 判定<br/>a4.e.b}
+    F --> H{地区 MCC 判定<br/>a4.e.b}
     H -- 命中拦截 --> I[ListHook<br/>contains 恒 true / indexOf 恒 0]
-    I --> J[放行并写入 Profile]
+    I --> J[写入 Profile]
     H -- 正常放行 --> J
 ```
 
